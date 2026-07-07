@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BetScout AI — Dashboard</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --pitch:#0d1614;--pitch2:#111f1b;--line:#22332e;--chalk:#ECE7DB;--muted:#8ea39a;
+    --cyan:#4CD6C1;--amber:#E8B04B;--green:#5FD08A;--red:#E36F6F;--draw:#9aa7b0;--radius:14px;
+  }
+  *{box-sizing:border-box}html,body{margin:0}
+  body{background:radial-gradient(1200px 600px at 50% -220px,#17322b 0,transparent 60%),var(--pitch);
+    color:var(--chalk);font-family:Inter,system-ui,sans-serif;line-height:1.55;min-height:100vh}
+  .wrap{max-width:820px;margin:0 auto;padding:40px 20px 80px}
+  .brand{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+  .brand h1{font-family:"Space Grotesk";font-weight:700;font-size:clamp(30px,7vw,46px);letter-spacing:-.02em;margin:0}
+  .brand h1 .ai{color:var(--cyan)}
+  .tag{font-family:"JetBrains Mono";font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:4px 10px}
+  .thesis{color:var(--muted);margin:12px 0 0;max-width:56ch}
+  .stamp{font-family:"JetBrains Mono";font-size:11px;color:var(--muted);margin-top:8px}
+  .rule{height:1px;background:linear-gradient(90deg,var(--line),transparent);margin:24px 0}
+  .matchline{font-family:"Space Grotesk";font-weight:600;font-size:clamp(22px,5vw,30px);margin:0}
+  .meta{font-family:"JetBrains Mono";font-size:12px;color:var(--muted);letter-spacing:.04em;margin:4px 0 0}
+  .grid{display:grid;grid-template-columns:1fr;gap:22px;margin-top:26px}
+  @media(min-width:680px){.grid.two{grid-template-columns:1fr 1fr}}
+  .card{background:var(--pitch2);border:1px solid var(--line);border-radius:var(--radius);padding:18px}
+  h3{font-family:"JetBrains Mono";font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--cyan);margin:0 0 12px;display:flex;align-items:center;gap:8px}
+  h3::after{content:"";flex:1;height:1px;background:var(--line)}
+  .bar{margin:10px 0}
+  .bar .t{display:flex;justify-content:space-between;font-size:13.5px;margin-bottom:5px;font-family:"JetBrains Mono"}
+  .track{height:9px;background:#0b1311;border-radius:6px;overflow:hidden}
+  .fill{height:100%;border-radius:6px;width:0;transition:width .7s cubic-bezier(.2,.7,.2,1)}
+  .xg{display:flex;gap:18px;font-family:"JetBrains Mono";font-size:13px;color:var(--muted);margin-bottom:8px}
+  .xg b{color:var(--chalk)}
+  .score{font-family:"Space Grotesk";font-weight:700;font-size:30px;background:#0b1311;border:1px solid var(--line);border-radius:10px;padding:6px 18px;display:inline-block}
+  table.edge{width:100%;border-collapse:collapse;font-size:13.5px}
+  table.edge th,table.edge td{text-align:right;padding:7px 6px;border-bottom:1px solid var(--line);font-family:"JetBrains Mono"}
+  table.edge th:first-child,table.edge td:first-child{text-align:left}
+  table.edge th{color:var(--muted);font-weight:500;font-size:11px;letter-spacing:.06em;text-transform:uppercase}
+  .pos{color:var(--green)}.neg{color:var(--red)}
+  .note{font-size:12.5px;color:var(--muted);margin-top:8px}
+  p.body{font-size:15px;margin:0}
+  .conf{display:flex;gap:12px;align-items:flex-start}
+  .badge{font-family:"Space Grotesk";font-weight:700;font-size:13px;letter-spacing:.05em;text-transform:uppercase;padding:5px 12px;border-radius:999px;white-space:nowrap;color:#06201b}
+  .finding{border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin-bottom:10px;background:#0b1311}
+  .finding .claim{font-size:14.5px}
+  .finding .row{display:flex;gap:8px;align-items:center;margin-top:8px;flex-wrap:wrap}
+  .cchip{font-family:"JetBrains Mono";font-size:10.5px;font-weight:700;letter-spacing:.05em;padding:3px 8px;border-radius:5px;color:#06201b}
+  .csrc{font-family:"JetBrains Mono";font-size:11px;color:var(--muted)}
+  .flag{font-family:"JetBrains Mono";font-size:10.5px;color:var(--amber);border:1px solid var(--amber);border-radius:5px;padding:2px 7px}
+  ul.src{list-style:none;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:8px}
+  ul.src li{font-family:"JetBrains Mono";font-size:12px;color:var(--muted);border:1px solid var(--line);border-radius:6px;padding:4px 9px}
+  .foot{margin-top:32px;font-size:12px;color:var(--muted);border-top:1px solid var(--line);padding-top:16px;font-family:"JetBrains Mono";line-height:1.7}
+  .loading,.error{font-family:"JetBrains Mono";color:var(--cyan);margin-top:30px}
+  .error{color:var(--red)}
+  @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="brand">
+    <h1>BetScout<span class="ai"> AI</span></h1>
+    <span class="tag">Dashboard · última ejecución</span>
+  </div>
+  <p class="thesis">Modelo Dixon-Coles + agente Gemini. Probabilidades honestas, no certezas. Este panel muestra el último análisis pre-computado — no llama a ninguna API.</p>
+  <div id="app"><div class="loading">Cargando last_run.json…</div></div>
+  <div class="foot" id="foot"></div>
+</div>
+
+<script>
+const cc = {HIGH:'var(--green)',MEDIUM:'var(--amber)',LOW:'var(--red)',
+            Alta:'var(--green)',Media:'var(--amber)',Baja:'var(--red)'};
+const esc = s => String(s==null?'':s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+
+function bar(label,v,color){
+  v = Math.round((Number(v)||0)*10)/10;
+  return `<div class="bar"><div class="t"><span>${esc(label)}</span><span>${v}%</span></div>
+    <div class="track"><div class="fill" data-w="${v}" style="background:${color}"></div></div></div>`;
+}
+function edgeRow(name,e){
+  const cls = e.edge_pts>0?'pos':(e.edge_pts<0?'neg':'');
+  const sign = e.edge_pts>0?'+':'';
+  return `<tr><td>${esc(name)}</td><td>${e.model_pct}%</td><td>${e.market_pct}%</td>
+    <td class="${cls}">${sign}${e.edge_pts}</td></tr>`;
+}
+
+fetch('last_run.json',{cache:'no-store'})
+  .then(r=>{if(!r.ok)throw new Error('No se encontró last_run.json');return r.json();})
+  .then(render)
+  .catch(e=>{document.getElementById('app').innerHTML=
+    `<div class="error">Error: ${esc(e.message)}<br>Ejecuta el notebook y coloca last_run.json en docs/.</div>`;});
+
+function render(d){
+  const p=d.probabilities||{}, xg=d.expected_goals||{}, conf=d.confidence||{};
+  const edge=d.edge_vs_market;
+  const homeName=(d.match||'Local vs Visitante').split(' vs ')[0];
+  const awayName=(d.match||' vs ').split(' vs ')[1]||'Visitante';
+
+  const edgeTable = edge ? `
+    <table class="edge"><thead><tr><th>Mercado</th><th>Modelo</th><th>Casa</th><th>Edge</th></tr></thead>
+    <tbody>${edgeRow(homeName,edge.home)}${edgeRow('Empate',edge.draw)}${edgeRow(awayName,edge.away)}</tbody></table>
+    ${edge.note?`<div class="note">${esc(edge.note)}</div>`:''}` : '<div class="note">Sin cuotas de mercado en esta ejecución.</div>';
+
+  const findings = (d.findings||[]).map(f=>`
+    <div class="finding"><div class="claim">${esc(f.claim)}</div>
+      <div class="row">
+        <span class="cchip" style="background:${cc[f.confidence]||'var(--muted)'}">${esc(f.confidence)}</span>
+        <span class="csrc">${esc(f.source||'')}</span>
+        ${f.human_review?'<span class="flag">Revisión humana</span>':''}
+      </div></div>`).join('');
+
+  const sources=(d.sources||[]).map(s=>`<li>${esc(s)}</li>`).join('');
+
+  document.getElementById('app').innerHTML = `
+    <div class="rule"></div>
+    <p class="matchline">${esc(homeName)} <span style="color:var(--muted)">vs</span> ${esc(awayName)}</p>
+    <p class="meta">${esc(d.competition||'')}${d.date?' · '+esc(d.date):''}${d.venue?' · '+esc(d.venue):''}</p>
+
+    <div class="grid two">
+      <div class="card"><h3>Probabilidades 1X2</h3>
+        <div class="xg"><span>Goles esperados</span> <b>${esc(homeName)} ${xg.home??'—'}</b> <b>${esc(awayName)} ${xg.away??'—'}</b></div>
+        ${bar(homeName,p.home,'var(--green)')}${bar('Empate',p.draw,'var(--draw)')}${bar(awayName,p.away,'var(--red)')}
+      </div>
+      <div class="card"><h3>Goles · BTTS · Marcador</h3>
+        ${bar('Over 2.5',p.over_2_5,'var(--cyan)')}${bar('Under 2.5',p.under_2_5,'var(--line)')}
+        ${bar('BTTS Sí',p.btts_yes,'var(--cyan)')}
+        <div style="margin-top:12px"><span class="meta">Marcador más probable</span><br><span class="score">${esc(p.most_likely_score||'—')}</span></div>
+      </div>
+    </div>
+
+    <div class="grid"><div class="card"><h3>Modelo vs Mercado</h3>${edgeTable}</div></div>
+
+    <div class="grid two">
+      <div class="card"><h3>Lectura táctica</h3><p class="body">${esc(d.tactical_read||'')}</p></div>
+      <div class="card"><h3>Conclusión</h3><p class="body">${esc(d.conclusion||'')}</p></div>
+    </div>
+
+    <div class="grid"><div class="card"><h3>Confianza del análisis</h3>
+      <div class="conf"><span class="badge" style="background:${cc[conf.level]||'var(--muted)'}">${esc(conf.level||'—')}</span>
+      <span class="body">${esc(conf.why||'')}</span></div></div></div>
+
+    <div class="grid"><div class="card"><h3>Hallazgos (${(d.findings||[]).length})</h3>${findings||'<div class="note">Sin hallazgos.</div>'}</div></div>
+
+    <div class="grid"><div class="card"><h3>Fuentes consultadas</h3><ul class="src">${sources||'<li>—</li>'}</ul></div></div>
+  `;
+
+  document.getElementById('foot').innerHTML =
+    `${esc(d.disclaimer||'Análisis probabilístico, no consejo de apuesta. +18.')}` +
+    (d.generated_at?`<br>Generado: ${esc(d.generated_at)} · ${esc(d.model||'')}`:'');
+
+  requestAnimationFrame(()=>document.querySelectorAll('.fill').forEach(f=>f.style.width=f.dataset.w+'%'));
+}
+</script>
+</body>
+</html>

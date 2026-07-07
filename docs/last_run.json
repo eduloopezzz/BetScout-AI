@@ -1,0 +1,63 @@
+{
+  "match": "España vs Bélgica",
+  "competition": "Mundial 2026 · Cuartos de final",
+  "date": "2026-07-10",
+  "venue": "SoFi Stadium, Los Ángeles (neutral)",
+  "generated_at": "2026-07-07T11:20:00Z",
+  "model": "gemini-2.5-flash + Dixon-Coles",
+  "expected_goals": { "home": 1.5, "away": 1.0 },
+  "probabilities": {
+    "home": 48.2,
+    "draw": 27.2,
+    "away": 24.6,
+    "over_2_5": 45.6,
+    "under_2_5": 54.4,
+    "btts_yes": 49.7,
+    "btts_no": 50.3,
+    "most_likely_score": "1-1"
+  },
+  "edge_vs_market": {
+    "home": { "model_pct": 48.2, "market_pct": 49.9, "edge_pts": -1.7 },
+    "draw": { "model_pct": 27.2, "market_pct": 27.0, "edge_pts": 0.2 },
+    "away": { "model_pct": 24.6, "market_pct": 23.1, "edge_pts": 1.5 },
+    "note": "Sin valor claro en el 1X2: modelo y mercado están alineados."
+  },
+  "tactical_read": "Choque de guiones opuestos: España quiere balón, presión tras pérdida y amplitud por bandas (Yamal, Nico, Oyarzabal); Bélgica cede la posesión para castigar la transición con Doku, De Bruyne y Lukaku desde el banquillo. El pulso Rodri-Pedri contra Onana/Tielemans decide el ritmo, y Courtois es el comodín que iguala la eliminatoria.",
+  "conclusion": "España es mejor equipo, más regular y con mejor defensa; parte con ventaja real. Pero a partido único, con una Bélgica letal a la contra y Courtois detrás, lo más probable es un triunfo ajustado con opción no menor de empate que arrastre a prórroga.",
+  "confidence": {
+    "level": "Media",
+    "why": "Forma, estilo y mercado apuntan a España, pero los onces no están confirmados (uso de Lukaku/De Bruyne, duda de Debast en la zaga belga), es un cruce de eliminación de alta varianza y la muestra de xG de selecciones es pequeña."
+  },
+  "findings": [
+    {
+      "claim": "España llega invicta en la fase eliminatoria sin encajar (3-0 a Austria, 1-0 a Portugal).",
+      "confidence": "HIGH",
+      "source": "Datos de partido del torneo",
+      "human_review": false
+    },
+    {
+      "claim": "Bélgica batió 4-1 a USA con solo 43% de posesión: es letal a la contra, no dominadora.",
+      "confidence": "HIGH",
+      "source": "Estadísticas del partido USA-Bélgica",
+      "human_review": false
+    },
+    {
+      "claim": "Lukaku (3 goles) arrancaría en el banquillo como revulsivo; De Bruyne y Doku, referentes.",
+      "confidence": "MEDIUM",
+      "source": "Previas de prensa (onces sin confirmar)",
+      "human_review": true
+    },
+    {
+      "claim": "El mercado da a España en torno a 1.95 al ganador del partido.",
+      "confidence": "MEDIUM",
+      "source": "Casas de apuestas (cuota indicativa, cambia en tiempo real)",
+      "human_review": false
+    }
+  ],
+  "sources": [
+    "Datos de partido del Mundial 2026 (España-Portugal, USA-Bélgica)",
+    "Previas y cuotas: futbol24, bwin, WinDrawWin",
+    "Bajas y onces probables: prensa deportiva"
+  ],
+  "disclaimer": "Análisis probabilístico, no consejo de apuesta. El fútbol tiene varianza alta y ninguna predicción es garantía. Juega con responsabilidad. +18. España: jugarbien.es / 900 200 225."
+}
